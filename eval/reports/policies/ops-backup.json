@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "S0",
+      "Effect": "Allow",
+      "Action": "dynamodb:CreateBackup",
+      "Resource": [
+        "arn:aws:dynamodb:eu-west-1:111122223333:table/events",
+        "arn:aws:dynamodb:eu-west-1:111122223333:table/orders",
+        "arn:aws:dynamodb:eu-west-1:111122223333:table/users"
+      ]
+    },
+    {
+      "Sid": "S1",
+      "Effect": "Allow",
+      "Action": "dynamodb:ListBackups",
+      "Resource": "*"
+    },
+    {
+      "Sid": "S2",
+      "Effect": "Allow",
+      "Action": "kms:RotateKeyOnDemand",
+      "Resource": "arn:aws:kms:eu-west-1:111122223333:key/1a2b3c4d-1111-2222-3333-444455556666"
+    }
+  ]
+}

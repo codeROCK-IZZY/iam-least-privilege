@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "S0",
+      "Effect": "Allow",
+      "Action": "athena:StartQueryExecution",
+      "Resource": "arn:aws:athena:eu-west-1:111122223333:workgroup/reporting"
+    },
+    {
+      "Sid": "S1",
+      "Effect": "Allow",
+      "Action": "glue:GetTable",
+      "Resource": [
+        "arn:aws:glue:eu-west-1:111122223333:catalog",
+        "arn:aws:glue:eu-west-1:111122223333:database/analytics",
+        "arn:aws:glue:eu-west-1:111122223333:table/analytics/orders_daily"
+      ]
+    },
+    {
+      "Sid": "S2",
+      "Effect": "Allow",
+      "Action": "kms:GenerateDataKey",
+      "Resource": "arn:aws:kms:eu-west-1:111122223333:key/9f8e7d6c-aaaa-bbbb-cccc-ddddeeeeffff"
+    },
+    {
+      "Sid": "S3",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::acme-curated/orders/*"
+    },
+    {
+      "Sid": "S4",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::acme-reports/archive/*",
+        "arn:aws:s3:::acme-reports/weekly/*"
+      ]
+    }
+  ]
+}

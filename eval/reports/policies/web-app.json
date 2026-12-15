@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "S0",
+      "Effect": "Allow",
+      "Action": "dynamodb:PutItem",
+      "Resource": "arn:aws:dynamodb:eu-west-1:111122223333:table/orders"
+    },
+    {
+      "Sid": "S1",
+      "Effect": "Allow",
+      "Action": "dynamodb:Query",
+      "Resource": [
+        "arn:aws:dynamodb:eu-west-1:111122223333:table/users",
+        "arn:aws:dynamodb:eu-west-1:111122223333:table/users/index/*"
+      ]
+    },
+    {
+      "Sid": "S2",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::acme-curated/assets/*"
+    },
+    {
+      "Sid": "S3",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:eu-west-1:111122223333:secret:db-app-??????"
+    },
+    {
+      "Sid": "S4",
+      "Effect": "Allow",
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:eu-west-1:111122223333:notifications"
+    }
+  ]
+}
